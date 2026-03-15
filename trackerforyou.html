@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>trackerforyou</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --border: #e0ddd8;
+    --text: #1a1a1a;
+    --text-muted: #888;
+    --text-faint: #bbb;
+    --accent: #1a1a1a;
+    --accent-soft: #f0efe9;
+    --done: #2d2d2d;
+    --streak: #1a1a1a;
+    --green: #3a7a4a;
+    --red: #a03030;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+  }
+
+  /* HOME */
+  #home-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #home-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .home-center {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    animation: homeIn 0.9s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  @keyframes homeIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .home-wordmark {
+    font-family: 'DM Mono', monospace;
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 300;
+    letter-spacing: -2px;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1;
+  }
+  .home-wordmark em {
+    font-style: normal;
+    color: var(--text-muted);
+  }
+  .home-sub {
+    font-size: 13px;
+    color: var(--text-faint);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+    margin-bottom: 52px;
+  }
+  .home-start-btn {
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--text);
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+    position: relative;
+  }
+  .home-start-btn:hover {
+    background: var(--text);
+  }
+  .home-start-btn:hover .arrow-icon { color: #fff; }
+  .home-start-btn:active { transform: scale(0.95); }
+  .arrow-icon {
+    font-size: 20px;
+    color: var(--text);
+    transition: color 0.2s;
+    line-height: 1;
+    font-family: 'DM Mono', monospace;
+  }
+  .home-hint {
+    margin-top: 16px;
+    font-size: 10px;
+    color: var(--text-faint);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .home-year {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--text-faint);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* AUTH */
+  #auth-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0;
+  }
+  .auth-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 48px 40px;
+    width: 360px;
+  }
+  .auth-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    margin-bottom: 32px;
+    color: var(--text);
+  }
+  .auth-logo span { color: var(--text-muted); }
+  .auth-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .auth-tab {
+    padding: 8px 0;
+    margin-right: 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .auth-tab.active { color: var(--text); border-bottom-color: var(--text); }
+  .auth-field { margin-bottom: 16px; }
+  .auth-field label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase; font-family: 'DM Mono', monospace; }
+  .auth-field input {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+    background: var(--bg); font-size: 14px; font-family: 'DM Sans', sans-serif;
+    color: var(--text); outline: none; transition: border-color 0.15s;
+  }
+  .auth-field input:focus { border-color: var(--text); }
+  .auth-btn {
+    width: 100%; padding: 12px; background: var(--text); color: #fff;
+    border: none; font-size: 13px; font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px; cursor: pointer; margin-top: 8px; transition: opacity 0.15s;
+  }
+  .auth-btn:hover { opacity: 0.85; }
+  .auth-error { font-size: 12px; color: var(--red); margin-top: 10px; }
+
+  /* APP */
+  #app { display: none; }
+  .app-header {
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .app-logo { font-family: 'DM Mono', monospace; font-size: 15px; letter-spacing: -0.3px; }
+  .app-logo span { color: var(--text-muted); }
+  .header-right { display: flex; align-items: center; gap: 20px; }
+  .user-name { font-size: 12px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+  .logout-btn { font-size: 12px; color: var(--text-muted); cursor: pointer; background: none; border: none; font-family: 'DM Sans', sans-serif; }
+  .logout-btn:hover { color: var(--text); }
+
+  .app-nav {
+    display: flex;
+    gap: 0;
+    padding: 0 32px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .nav-btn {
+    padding: 12px 0;
+    margin-right: 28px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: 'DM Mono', monospace;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .nav-btn.active { color: var(--text); border-bottom-color: var(--text); }
+
+  .app-content { padding: 32px; max-width: 900px; margin: 0 auto; }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* TODAY */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+  }
+  .section-date { font-size: 12px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+  .stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-family: 'DM Mono', monospace; margin-bottom: 8px; }
+  .stat-value { font-size: 28px; font-family: 'DM Mono', monospace; font-weight: 500; }
+  .stat-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+  /* HABITS */
+  .habits-section { background: var(--surface); border: 1px solid var(--border); }
+  .habits-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .habits-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+  .add-btn {
+    font-size: 11px; font-family: 'DM Mono', monospace;
+    background: none; border: 1px solid var(--border);
+    padding: 5px 12px; cursor: pointer; color: var(--text-muted);
+    transition: all 0.15s;
+  }
+  .add-btn:hover { border-color: var(--text); color: var(--text); }
+
+  .habit-item {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: background 0.1s;
+  }
+  .habit-item:last-child { border-bottom: none; }
+  .habit-item:hover { background: var(--accent-soft); }
+
+  .habit-check {
+    width: 20px; height: 20px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    background: none;
+  }
+  .habit-check.checked { background: var(--done); border-color: var(--done); }
+  .habit-check.checked::after { content: ''; display: block; width: 5px; height: 9px; border: 1.5px solid white; border-top: none; border-left: none; transform: rotate(45deg) translateY(-1px); }
+
+  .habit-info { flex: 1; }
+  .habit-name { font-size: 14px; transition: color 0.15s; }
+  .habit-name.done { color: var(--text-muted); text-decoration: line-through; }
+  .habit-meta { font-size: 11px; color: var(--text-faint); margin-top: 2px; font-family: 'DM Mono', monospace; }
+  .habit-streak { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--text-muted); }
+  .habit-del { background: none; border: none; color: var(--text-faint); cursor: pointer; font-size: 16px; padding: 2px 6px; opacity: 0; transition: opacity 0.15s; }
+  .habit-item:hover .habit-del { opacity: 1; }
+  .habit-del:hover { color: var(--red); }
+
+  .empty-state { padding: 40px 20px; text-align: center; color: var(--text-faint); font-size: 13px; font-family: 'DM Mono', monospace; }
+
+  /* ADD MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.3);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    width: 360px;
+  }
+  .modal-title { font-family: 'DM Mono', monospace; font-size: 14px; margin-bottom: 24px; }
+  .modal-field { margin-bottom: 14px; }
+  .modal-field label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 6px; font-family: 'DM Mono', monospace; }
+  .modal-field input, .modal-field select {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--border);
+    background: var(--bg); font-size: 14px; font-family: 'DM Sans', sans-serif;
+    color: var(--text); outline: none;
+  }
+  .modal-field input:focus, .modal-field select:focus { border-color: var(--text); }
+  .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .modal-submit { flex: 1; padding: 10px; background: var(--text); color: #fff; border: none; font-family: 'DM Mono', monospace; font-size: 12px; cursor: pointer; }
+  .modal-cancel { padding: 10px 16px; background: none; border: 1px solid var(--border); font-family: 'DM Mono', monospace; font-size: 12px; cursor: pointer; color: var(--text-muted); }
+
+  /* CALENDAR */
+  .calendar-wrapper { display: grid; grid-template-columns: 1fr 280px; gap: 24px; }
+  .cal-main { background: var(--surface); border: 1px solid var(--border); }
+  .cal-nav {
+    padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .cal-month { font-family: 'DM Mono', monospace; font-size: 15px; }
+  .cal-arrow { background: none; border: 1px solid var(--border); width: 28px; height: 28px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+  .cal-arrow:hover { background: var(--accent-soft); }
+  .cal-grid { padding: 16px; }
+  .cal-days-header { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 8px; }
+  .cal-day-label { text-align: center; font-size: 10px; color: var(--text-muted); font-family: 'DM Mono', monospace; padding: 4px; }
+  .cal-cells { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-cell {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-family: 'DM Mono', monospace;
+    cursor: pointer; position: relative; transition: background 0.1s;
+    border-radius: 2px;
+  }
+  .cal-cell:hover { background: var(--accent-soft); }
+  .cal-cell.other-month { color: var(--text-faint); }
+  .cal-cell.today { font-weight: 500; outline: 1.5px solid var(--text); outline-offset: -1px; }
+  .cal-cell.selected { background: var(--text); color: white; }
+  .cal-cell.has-entries::after {
+    content: '';
+    position: absolute; bottom: 3px;
+    width: 4px; height: 4px;
+    background: var(--text-muted);
+    border-radius: 50%;
+  }
+  .cal-cell.selected.has-entries::after { background: rgba(255,255,255,0.6); }
+  .cal-cell.full-day { background: var(--text); color: #fff; }
+  .cal-cell.partial-day { background: #d0cfc8; }
+
+  .cal-sidebar { background: var(--surface); border: 1px solid var(--border); padding: 20px; align-self: start; }
+  .cal-sidebar-date { font-family: 'DM Mono', monospace; font-size: 13px; margin-bottom: 16px; color: var(--text-muted); }
+  .cal-habit-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .cal-habit-row:last-child { border-bottom: none; }
+  .cal-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .cal-dot.done-dot { background: var(--text); }
+  .cal-dot.undone-dot { background: var(--border); }
+  .cal-habit-name { font-size: 13px; flex: 1; }
+  .cal-habit-check { width: 16px; height: 16px; border: 1px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+  .cal-habit-check.done { background: var(--done); border-color: var(--done); }
+  .cal-habit-check.done::after { content: ''; display: block; width: 4px; height: 7px; border: 1.5px solid white; border-top: none; border-left: none; transform: rotate(45deg) translateY(-1px); }
+
+  /* STATS / GRAPH */
+  .graph-section { background: var(--surface); border: 1px solid var(--border); margin-bottom: 24px; }
+  .graph-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .graph-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+  .graph-body { padding: 20px; }
+  canvas.graph-canvas { width: 100%; display: block; }
+
+  .consistency-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .cons-card { background: var(--surface); border: 1px solid var(--border); padding: 18px; }
+  .cons-name { font-size: 13px; margin-bottom: 10px; }
+  .cons-bar-bg { height: 4px; background: var(--border); margin-bottom: 8px; }
+  .cons-bar-fill { height: 100%; background: var(--text); transition: width 0.4s; }
+  .cons-pct { font-size: 22px; font-family: 'DM Mono', monospace; font-weight: 500; }
+  .cons-sub { font-size: 10px; color: var(--text-muted); font-family: 'DM Mono', monospace; margin-top: 2px; }
+
+  /* YEAR VIEW */
+  .year-heatmap { background: var(--surface); border: 1px solid var(--border); padding: 20px; overflow-x: auto; }
+  .year-title { font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 16px; }
+  .heatmap-grid { display: flex; gap: 3px; }
+  .heatmap-col { display: flex; flex-direction: column; gap: 3px; }
+  .heatmap-cell { width: 11px; height: 11px; border-radius: 1px; background: var(--border); }
+  .heatmap-cell.l1 { background: #d0cfc8; }
+  .heatmap-cell.l2 { background: #a8a79f; }
+  .heatmap-cell.l3 { background: #787771; }
+  .heatmap-cell.l4 { background: var(--text); }
+  .heatmap-month-labels { display: flex; gap: 3px; margin-bottom: 4px; font-size: 9px; font-family: 'DM Mono', monospace; color: var(--text-muted); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+</style>
+</head>
+<body>
+
+<!-- HOME SCREEN -->
+<div id="home-screen">
+  <div class="home-center">
+    <div class="home-wordmark">tracker<em>foryou</em></div>
+    <div class="home-sub">build habits. track days. stay consistent.</div>
+    <button class="home-start-btn" onclick="goToAuth()" title="start">
+      <span class="arrow-icon">→</span>
+    </button>
+    <div class="home-hint">start</div>
+  </div>
+  <div class="home-year">made with ♥ by Gulshan Kumar</div>
+</div>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen" style="display:none">
+  <div class="auth-box">
+    <div class="auth-logo">tracker<span>foryou</span></div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">sign in</button>
+      <button class="auth-tab" onclick="switchTab('signup')">sign up</button>
+    </div>
+    <div id="login-form">
+      <div class="auth-field"><label>username</label><input id="login-user" type="text" placeholder="your username" /></div>
+      <div class="auth-field"><label>password</label><input id="login-pass" type="password" placeholder="••••••••" /></div>
+      <button class="auth-btn" onclick="login()">sign in →</button>
+      <div class="auth-error" id="login-err"></div>
+    </div>
+    <div id="signup-form" style="display:none">
+      <div class="auth-field"><label>username</label><input id="signup-user" type="text" placeholder="choose a username" /></div>
+      <div class="auth-field"><label>password</label><input id="signup-pass" type="password" placeholder="create password" /></div>
+      <button class="auth-btn" onclick="signup()">create account →</button>
+      <div class="auth-error" id="signup-err"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <header class="app-header">
+    <div class="app-logo">tracker<span>foryou</span></div>
+    <div class="header-right">
+      <span class="user-name" id="header-username"></span>
+      <button class="logout-btn" onclick="logout()">sign out</button>
+    </div>
+  </header>
+  <nav class="app-nav">
+    <button class="nav-btn active" onclick="showSection('today', this)">today</button>
+    <button class="nav-btn" onclick="showSection('calendar', this)">calendar</button>
+    <button class="nav-btn" onclick="showSection('stats', this)">stats</button>
+  </nav>
+  <div class="app-content">
+
+    <!-- TODAY -->
+    <div class="section active" id="section-today">
+      <div class="section-header">
+        <div class="section-title">today</div>
+        <div class="section-date" id="today-date"></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">completed</div>
+          <div class="stat-value" id="stat-done">0</div>
+          <div class="stat-sub" id="stat-done-sub">of 0 habits</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">streak</div>
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-sub">days in a row</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">today's rate</div>
+          <div class="stat-value" id="stat-rate">–</div>
+          <div class="stat-sub">completion %</div>
+        </div>
+      </div>
+      <div class="habits-section">
+        <div class="habits-header">
+          <span class="habits-title">habits</span>
+          <button class="add-btn" onclick="openAddModal()">+ add habit</button>
+        </div>
+        <div id="habits-list"></div>
+      </div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div class="section" id="section-calendar">
+      <div class="section-header">
+        <div class="section-title">calendar</div>
+      </div>
+      <div class="calendar-wrapper">
+        <div class="cal-main">
+          <div class="cal-nav">
+            <button class="cal-arrow" onclick="changeMonth(-1)">‹</button>
+            <span class="cal-month" id="cal-month-label"></span>
+            <button class="cal-arrow" onclick="changeMonth(1)">›</button>
+          </div>
+          <div class="cal-grid">
+            <div class="cal-days-header">
+              <div class="cal-day-label">su</div><div class="cal-day-label">mo</div>
+              <div class="cal-day-label">tu</div><div class="cal-day-label">we</div>
+              <div class="cal-day-label">th</div><div class="cal-day-label">fr</div>
+              <div class="cal-day-label">sa</div>
+            </div>
+            <div class="cal-cells" id="cal-cells"></div>
+          </div>
+        </div>
+        <div class="cal-sidebar">
+          <div class="cal-sidebar-date" id="cal-selected-label">select a day</div>
+          <div id="cal-day-habits"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="section" id="section-stats">
+      <div class="section-header">
+        <div class="section-title">stats</div>
+      </div>
+      <div class="graph-section">
+        <div class="graph-header">
+          <span class="graph-title">last 30 days</span>
+        </div>
+        <div class="graph-body">
+          <canvas class="graph-canvas" id="trend-chart" height="160"></canvas>
+        </div>
+      </div>
+      <div class="graph-section" style="margin-bottom:24px">
+        <div class="graph-header">
+          <span class="graph-title">year overview</span>
+        </div>
+        <div class="graph-body" style="overflow-x:auto">
+          <div id="year-heatmap-wrap"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);font-family:'DM Mono',monospace">consistency by habit</div>
+      <div class="consistency-grid" id="consistency-grid"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADD HABIT MODAL -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal">
+    <div class="modal-title">new habit</div>
+    <div class="modal-field"><label>name</label><input id="new-habit-name" type="text" placeholder="e.g. meditate, read, workout" /></div>
+    <div class="modal-field">
+      <label>category</label>
+      <select id="new-habit-cat">
+        <option value="health">health</option>
+        <option value="mind">mind</option>
+        <option value="work">work</option>
+        <option value="custom">custom</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeAddModal()">cancel</button>
+      <button class="modal-submit" onclick="addHabit()">add habit →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- HOME ----
+function goToAuth() {
+  const home = document.getElementById('home-screen');
+  home.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+  home.style.opacity = '0';
+  home.style.transform = 'translateY(-16px)';
+  setTimeout(() => {
+    home.style.display = 'none';
+    const auth = document.getElementById('auth-screen');
+    auth.style.display = 'flex';
+    auth.style.opacity = '0';
+    auth.style.transform = 'translateY(16px)';
+    auth.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+    requestAnimationFrame(() => {
+      auth.style.opacity = '1';
+      auth.style.transform = 'translateY(0)';
+    });
+  }, 350);
+}
+
+// ---- DATA ----
+let currentUser = null;
+
+function getStore(key) {
+  try { return JSON.parse(localStorage.getItem(key)) || null; } catch { return null; }
+}
+function setStore(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+function getUserData() { return getStore('tfy_' + currentUser) || { habits: [], logs: {} }; }
+function saveUserData(d) { setStore('tfy_' + currentUser, d); }
+
+function getUsers() { return getStore('tfy_users') || {}; }
+function saveUsers(u) { setStore('tfy_users', u); }
+
+// ---- AUTH ----
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((t,i) => t.classList.toggle('active', (i===0 && tab==='login') || (i===1 && tab==='signup')));
+  document.getElementById('login-form').style.display = tab === 'login' ? '' : 'none';
+  document.getElementById('signup-form').style.display = tab === 'signup' ? '' : 'none';
+}
+
+function login() {
+  const u = document.getElementById('login-user').value.trim().toLowerCase();
+  const p = document.getElementById('login-pass').value;
+  const users = getUsers();
+  if (!users[u] || users[u] !== btoa(p)) { document.getElementById('login-err').textContent = 'invalid username or password'; return; }
+  document.getElementById('login-err').textContent = '';
+  startApp(u);
+}
+
+function signup() {
+  const u = document.getElementById('signup-user').value.trim().toLowerCase();
+  const p = document.getElementById('signup-pass').value;
+  if (!u || u.length < 2) { document.getElementById('signup-err').textContent = 'username too short'; return; }
+  if (!p || p.length < 4) { document.getElementById('signup-err').textContent = 'password too short'; return; }
+  const users = getUsers();
+  if (users[u]) { document.getElementById('signup-err').textContent = 'username taken'; return; }
+  users[u] = btoa(p);
+  saveUsers(users);
+  startApp(u);
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('auth-screen').style.display = 'flex';
+}
+
+function startApp(u) {
+  currentUser = u;
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('header-username').textContent = u;
+  renderToday();
+  initCalendar();
+}
+
+// ---- DATE HELPERS ----
+function todayKey() { return new Date().toISOString().slice(0,10); }
+function fmtDate(d) { return d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}); }
+function keyFromDate(d) { return d.toISOString().slice(0,10); }
+
+// ---- TODAY ----
+function renderToday() {
+  document.getElementById('today-date').textContent = fmtDate(new Date());
+  const data = getUserData();
+  const key = todayKey();
+  const log = data.logs[key] || {};
+  const habits = data.habits;
+
+  const done = habits.filter(h => log[h.id]).length;
+  const total = habits.length;
+  const pct = total ? Math.round(done/total*100) : 0;
+
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-done-sub').textContent = 'of ' + total + ' habit' + (total!==1?'s':'');
+  document.getElementById('stat-rate').textContent = total ? pct + '%' : '–';
+  document.getElementById('stat-streak').textContent = calcStreak(data);
+
+  const list = document.getElementById('habits-list');
+  if (!habits.length) { list.innerHTML = '<div class="empty-state">no habits yet — add one above</div>'; return; }
+  list.innerHTML = habits.map(h => {
+    const checked = !!log[h.id];
+    const streak = calcHabitStreak(data, h.id);
+    return `<div class="habit-item" id="hitem-${h.id}">
+      <div class="habit-check${checked?' checked':''}" onclick="toggleHabit('${h.id}')"></div>
+      <div class="habit-info">
+        <div class="habit-name${checked?' done':''}">${h.name}</div>
+        <div class="habit-meta">${h.category} · ${streak} day streak</div>
+      </div>
+      <button class="habit-del" onclick="deleteHabit('${h.id}')">×</button>
+    </div>`;
+  }).join('');
+}
+
+function toggleHabit(id) {
+  const data = getUserData();
+  const key = todayKey();
+  if (!data.logs[key]) data.logs[key] = {};
+  data.logs[key][id] = !data.logs[key][id];
+  if (!data.logs[key][id]) delete data.logs[key][id];
+  saveUserData(data);
+  renderToday();
+}
+
+function deleteHabit(id) {
+  const data = getUserData();
+  data.habits = data.habits.filter(h => h.id !== id);
+  saveUserData(data);
+  renderToday();
+}
+
+// ---- STREAK ----
+function calcStreak(data) {
+  let streak = 0;
+  const d = new Date(); d.setHours(0,0,0,0);
+  const habits = data.habits;
+  if (!habits.length) return 0;
+  // check if today is complete; if not start from yesterday
+  const todayKey2 = keyFromDate(d);
+  const todayLog = data.logs[todayKey2] || {};
+  const todayDone = habits.filter(h => todayLog[h.id]).length;
+  if (todayDone < habits.length) d.setDate(d.getDate()-1);
+  while (true) {
+    const k = keyFromDate(d);
+    const log = data.logs[k] || {};
+    const done = habits.filter(h => log[h.id]).length;
+    if (done < habits.length) break;
+    streak++;
+    d.setDate(d.getDate()-1);
+  }
+  return streak;
+}
+
+function calcHabitStreak(data, id) {
+  let streak = 0;
+  const d = new Date(); d.setHours(0,0,0,0);
+  const k0 = keyFromDate(d);
+  if (!data.logs[k0] || !data.logs[k0][id]) d.setDate(d.getDate()-1);
+  while (true) {
+    const k = keyFromDate(d);
+    if (!data.logs[k] || !data.logs[k][id]) break;
+    streak++;
+    d.setDate(d.getDate()-1);
+  }
+  return streak;
+}
+
+// ---- ADD HABIT ----
+function openAddModal() { document.getElementById('add-modal').classList.add('open'); document.getElementById('new-habit-name').focus(); }
+function closeAddModal() { document.getElementById('add-modal').classList.remove('open'); }
+function addHabit() {
+  const name = document.getElementById('new-habit-name').value.trim();
+  if (!name) return;
+  const cat = document.getElementById('new-habit-cat').value;
+  const data = getUserData();
+  data.habits.push({ id: Date.now().toString(36), name, category: cat });
+  saveUserData(data);
+  closeAddModal();
+  document.getElementById('new-habit-name').value = '';
+  renderToday();
+}
+document.getElementById('add-modal').addEventListener('click', e => { if (e.target===e.currentTarget) closeAddModal(); });
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeAddModal(); if (e.key==='Enter' && document.getElementById('add-modal').classList.contains('open')) addHabit(); });
+
+// ---- CALENDAR ----
+let calYear, calMonth, calSelected;
+function initCalendar() {
+  const now = new Date();
+  calYear = now.getFullYear(); calMonth = now.getMonth();
+  calSelected = todayKey();
+  renderCalendar();
+}
+function changeMonth(dir) {
+  calMonth += dir;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+}
+function renderCalendar() {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('cal-month-label').textContent = months[calMonth] + ' ' + calYear;
+  const data = getUserData();
+  const first = new Date(calYear, calMonth, 1);
+  const last = new Date(calYear, calMonth+1, 0);
+  const today = todayKey();
+  let cells = '';
+  const startDay = first.getDay();
+  for (let i = 0; i < startDay; i++) {
+    const d = new Date(calYear, calMonth, -startDay+i+1);
+    cells += `<div class="cal-cell other-month">${d.getDate()}</div>`;
+  }
+  for (let d = 1; d <= last.getDate(); d++) {
+    const dateObj = new Date(calYear, calMonth, d);
+    const key = keyFromDate(dateObj);
+    const log = data.logs[key] || {};
+    const habits = data.habits;
+    const done = habits.filter(h => log[h.id]).length;
+    let cls = 'cal-cell';
+    if (key === today) cls += ' today';
+    if (key === calSelected) cls += ' selected';
+    else if (habits.length && done === habits.length) cls += ' full-day';
+    else if (done > 0) cls += ' partial-day';
+    if (done > 0) cls += ' has-entries';
+    cells += `<div class="${cls}" onclick="selectCalDay('${key}')">${d}</div>`;
+  }
+  document.getElementById('cal-cells').innerHTML = cells;
+  renderCalSidebar();
+}
+function selectCalDay(key) { calSelected = key; renderCalendar(); }
+function renderCalSidebar() {
+  if (!calSelected) return;
+  const data = getUserData();
+  const log = data.logs[calSelected] || {};
+  const d = new Date(calSelected+'T00:00:00');
+  document.getElementById('cal-selected-label').textContent = d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  const habits = data.habits;
+  if (!habits.length) { document.getElementById('cal-day-habits').innerHTML = '<div style="font-size:12px;color:var(--text-faint);font-family:DM Mono,monospace;margin-top:8px">no habits tracked yet</div>'; return; }
+  const today = todayKey();
+  document.getElementById('cal-day-habits').innerHTML = habits.map(h => {
+    const done = !!log[h.id];
+    const canToggle = calSelected === today;
+    return `<div class="cal-habit-row">
+      <div class="cal-dot ${done?'done-dot':'undone-dot'}"></div>
+      <span class="cal-habit-name" style="${done?'color:var(--text-muted);text-decoration:line-through':''}">${h.name}</span>
+      ${canToggle ? `<div class="cal-habit-check${done?' done':''}" onclick="toggleHabitOnDay('${h.id}','${calSelected}')"></div>` : ''}
+    </div>`;
+  }).join('');
+}
+function toggleHabitOnDay(id, key) {
+  const data = getUserData();
+  if (!data.logs[key]) data.logs[key] = {};
+  data.logs[key][id] = !data.logs[key][id];
+  if (!data.logs[key][id]) delete data.logs[key][id];
+  saveUserData(data);
+  renderCalendar();
+  if (key === todayKey()) renderToday();
+}
+
+// ---- STATS ----
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'stats') renderStats();
+  if (id === 'calendar') renderCalendar();
+}
+
+function renderStats() {
+  const data = getUserData();
+  renderTrendChart(data);
+  renderConsistency(data);
+  renderHeatmap(data);
+}
+
+function renderTrendChart(data) {
+  const canvas = document.getElementById('trend-chart');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth || 600;
+  canvas.width = W * devicePixelRatio;
+  canvas.height = 160 * devicePixelRatio;
+  canvas.style.width = W + 'px';
+  canvas.style.height = '160px';
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+
+  const habits = data.habits;
+  const days = 30;
+  const vals = [];
+  const labels = [];
+  for (let i = days-1; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const k = keyFromDate(d);
+    const log = data.logs[k] || {};
+    const done = habits.length ? habits.filter(h => log[h.id]).length / habits.length * 100 : 0;
+    vals.push(Math.round(done));
+    labels.push(i === 0 ? 'today' : i % 7 === 0 ? (d.getMonth()+1)+'/'+d.getDate() : '');
+  }
+
+  const pad = { t: 12, r: 12, b: 28, l: 36 };
+  const cw = W - pad.l - pad.r;
+  const ch = 160 - pad.t - pad.b;
+  ctx.clearRect(0, 0, W, 160);
+
+  // grid
+  ctx.strokeStyle = '#e0ddd8'; ctx.lineWidth = 0.5;
+  [0,25,50,75,100].forEach(v => {
+    const y = pad.t + ch - (v/100*ch);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l+cw, y); ctx.stroke();
+    ctx.fillStyle = '#bbb'; ctx.font = '10px DM Mono, monospace'; ctx.textAlign = 'right';
+    ctx.fillText(v+'%', pad.l-5, y+3);
+  });
+
+  // line
+  ctx.beginPath();
+  vals.forEach((v,i) => {
+    const x = pad.l + (i/(days-1))*cw;
+    const y = pad.t + ch - (v/100*ch);
+    i === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1.5; ctx.stroke();
+
+  // fill
+  ctx.lineTo(pad.l+cw, pad.t+ch); ctx.lineTo(pad.l, pad.t+ch); ctx.closePath();
+  ctx.fillStyle = 'rgba(26,26,26,0.06)'; ctx.fill();
+
+  // dots
+  vals.forEach((v,i) => {
+    if (i === 0 || i === days-1 || v === 100 || v === 0) {
+      const x = pad.l + (i/(days-1))*cw;
+      const y = pad.t + ch - (v/100*ch);
+      ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2);
+      ctx.fillStyle = '#1a1a1a'; ctx.fill();
+    }
+  });
+
+  // labels
+  ctx.fillStyle = '#bbb'; ctx.font = '9px DM Mono, monospace'; ctx.textAlign = 'center';
+  labels.forEach((l,i) => {
+    if (!l) return;
+    const x = pad.l + (i/(days-1))*cw;
+    ctx.fillText(l, x, pad.t+ch+16);
+  });
+}
+
+function renderConsistency(data) {
+  const habits = data.habits;
+  const grid = document.getElementById('consistency-grid');
+  if (!habits.length) { grid.innerHTML = '<div style="font-size:13px;color:var(--text-faint);font-family:DM Mono,monospace">add habits to see consistency</div>'; return; }
+  const days = 30;
+  grid.innerHTML = habits.map(h => {
+    let done = 0;
+    for (let i = 0; i < days; i++) {
+      const d = new Date(); d.setDate(d.getDate()-i);
+      const k = keyFromDate(d);
+      if (data.logs[k] && data.logs[k][h.id]) done++;
+    }
+    const pct = Math.round(done/days*100);
+    return `<div class="cons-card">
+      <div class="cons-name">${h.name}</div>
+      <div class="cons-bar-bg"><div class="cons-bar-fill" style="width:${pct}%"></div></div>
+      <div class="cons-pct">${pct}%</div>
+      <div class="cons-sub">${done} of ${days} days</div>
+    </div>`;
+  }).join('');
+}
+
+function renderHeatmap(data) {
+  const wrap = document.getElementById('year-heatmap-wrap');
+  const habits = data.habits;
+  const now = new Date(); now.setHours(0,0,0,0);
+  const yearStart = new Date(now.getFullYear(), 0, 1);
+  // pad to Sunday
+  const startOffset = yearStart.getDay();
+  const start = new Date(yearStart); start.setDate(start.getDate() - startOffset);
+  const weeks = 53;
+
+  let monthLabels = '<div style="display:flex;gap:3px;margin-bottom:4px">';
+  let prevMonth = -1;
+  let html = '<div style="display:flex;gap:3px">';
+  for (let w = 0; w < weeks; w++) {
+    html += '<div style="display:flex;flex-direction:column;gap:3px">';
+    for (let d = 0; d < 7; d++) {
+      const date = new Date(start); date.setDate(start.getDate() + w*7 + d);
+      if (date > now) { html += '<div style="width:11px;height:11px"></div>'; continue; }
+      const k = keyFromDate(date);
+      const log = data.logs[k] || {};
+      const done = habits.length ? habits.filter(h => log[h.id]).length : 0;
+      const total = habits.length;
+      let cls = 'heatmap-cell';
+      if (total > 0) {
+        const r = done/total;
+        if (r >= 1) cls += ' l4';
+        else if (r >= 0.6) cls += ' l3';
+        else if (r >= 0.3) cls += ' l2';
+        else if (r > 0) cls += ' l1';
+      }
+      if (d === 0 && date.getMonth() !== prevMonth) {
+        prevMonth = date.getMonth();
+      }
+      html += `<div class="${cls}" title="${k}: ${done}/${total}"></div>`;
+    }
+    html += '</div>';
+  }
+  html += '</div>';
+
+  // Month labels
+  const mnames = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  let mhtml = '<div style="display:flex;gap:0;margin-bottom:5px;font-size:9px;font-family:DM Mono,monospace;color:var(--text-muted)">';
+  let lastM = -1;
+  for (let w = 0; w < weeks; w++) {
+    const date = new Date(start); date.setDate(start.getDate() + w*7);
+    const m = date.getMonth();
+    if (m !== lastM && date.getFullYear() === now.getFullYear()) {
+      mhtml += `<span style="position:absolute;left:${w*14}px">${mnames[m]}</span>`;
+      lastM = m;
+    }
+  }
+  mhtml += '</div>';
+
+  wrap.innerHTML = `<div style="position:relative;height:14px">${mhtml}</div>${html}`;
+}
+
+// Keyboard shortcut: 'a' to add habit on today tab
+document.addEventListener('keydown', e => {
+  if (e.key === 'a' && !document.getElementById('add-modal').classList.contains('open') && document.activeElement.tagName !== 'INPUT') {
+    openAddModal();
+  }
+});
+</script>
+</body>
+</html>
